@@ -29,6 +29,9 @@ jobs:
           java-version: 21
           cache: gradle
 
+      - name: Install Rust source
+        run: rustup component add rust-src --toolchain nightly-2026-01-29
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
 
