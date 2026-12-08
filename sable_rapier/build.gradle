@@ -110,9 +110,10 @@ def compileRustTaskName = { target ->
 }
 
 def commandLineForTarget(target) {
-    if (target.triple.contains('msvc')) {
+    if (target.triple == 'x86_64-win7-windows-msvc') {
+        [project.ext.xWinCargo, 'build', '--target', target.triple, '-Z', 'build-std=std,panic_abort'].flatten()
+    } else if (target.triple.contains('msvc')) {
         [project.ext.xWinCargo, 'xwin', 'build', '--target', target.triple + target.suffix].flatten()
-        // support meme platforms, this does nothing by default because the target is disabled
     } else if (target.triple == 'aarch64-unknown-freebsd') {
         [project.ext.zigbuildCargo, 'zigbuild', '-Z', 'build-std', '--target', target.triple + target.suffix].flatten()
     } else {
