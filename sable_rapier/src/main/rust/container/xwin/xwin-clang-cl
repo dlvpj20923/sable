@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 set -e
+: "${XWIN:?XWIN is not set}"
 
-XWIN="${XWIN:-/xwin}"
-
-lld-link "$@" \
-  "/libpath:$XWIN/crt/lib/x86_64" \
-  "/libpath:$XWIN/sdk/lib/um/x86_64" \
-  "/libpath:$XWIN/sdk/lib/ucrt/x86_64"
+clang-cl \
+  /imsvc "$XWIN/crt/include" \
+  /imsvc "$XWIN/sdk/include/ucrt" \
+  /imsvc "$XWIN/sdk/include/um" \
+  /imsvc "$XWIN/sdk/include/shared" \
+  --target="x86_64-pc-windows-msvc" "$@"
