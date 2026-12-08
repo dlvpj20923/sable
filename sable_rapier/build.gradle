@@ -30,6 +30,10 @@ def windows(arch) {
     [triple: "${arch}-pc-windows-msvc", suffix: "", arch: arch, os: "windows", ext: "dll", lib: false]
 }
 
+def windows7(arch) {
+    [triple: "${arch}-win7-windows-msvc", suffix: "", arch: arch, os: "windows", ext: "dll", lib: false]
+}
+
 def supportedTargets = [
         mac("x86_64"),
         mac("aarch64"),
