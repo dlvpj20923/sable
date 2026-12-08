@@ -39,7 +39,7 @@ def supportedTargets = [
         mac("aarch64"),
         linux("x86_64"),
         linux("aarch64"),
-        windows("x86_64"),
+        windows7("x86_64"),
         windows("aarch64"),
 //        freebsd("x86_64"),
         // freebsd("aarch64"),
