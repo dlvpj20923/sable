@@ -57,6 +57,8 @@ def baseDockerCommand = [
         docker,
         'run',
         '--rm',
+        '-e',
+        'CC_x86_64-win7-windows-msvc=/io/container/xwin/xwin-clang-cl',
         '-v',
         "$rustRootDir:/io",
         '-v',
