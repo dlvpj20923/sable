@@ -1,13 +1,15 @@
+
 name: Build Rust Natives
+
 on:
   push:
     branches:
       - main
     paths:
       - 'sable_rapier/src/main/rust/**'
+      - 'sable_rapier/build.gradle'
       - '.github/workflows/build-rust.yml'
   workflow_dispatch:
-
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -16,8 +18,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     permissions:
       contents: write
+
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -29,26 +33,28 @@ jobs:
           java-version: 21
           cache: gradle
 
-      - name: Install Rust source
-        run: rustup component add rust-src --toolchain nightly-2026-01-29
-
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
 
       - name: Cache cargo
         uses: actions/cache@v4
         with:
-          path: ${{ github.workspace }}/sable_rapier/build/cargo
-          key: ${{ runner.os }}-node-${{ hashFiles('sable_rapier/src/main/rust/**/Cargo.lock') }}
+          path: sable_rapier/build/cargo
+          key: ${{ runner.os }}-rust-${{ hashFiles('sable_rapier/src/main/rust/**/Cargo.lock') }}
 
       - name: Make Win7 scripts executable
-        run: chmod +x sable_rapier/src/main/rust/container/xwin/xwin-lld-link sable_rapier/src/main/rust/container/xwin/xwin-clang-cl
+        run: |
+          chmod +x sable_rapier/src/main/rust/container/xwin/xwin-lld-link
+          chmod +x sable_rapier/src/main/rust/container/xwin/xwin-clang-cl
+
+      - name: Build Docker images
+        run: ./gradlew sable_rapier:buildImages
 
       - name: Clean Rust build
-        run: ./gradlew sable_rapier:cleanRust   
+        run: ./gradlew sable_rapier:cleanRust
 
-      - name: Run Gradle Task
-        run: ./gradlew sable_rapier:buildImages sable_rapier:buildRustNatives
+      - name: Build Rust natives
+        run: ./gradlew sable_rapier:buildRustNatives
 
       - name: Upload native binaries
         uses: actions/upload-artifact@v4
