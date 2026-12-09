@@ -44,6 +44,9 @@ jobs:
       - name: Make Win7 scripts executable
         run: chmod +x sable_rapier/src/main/rust/container/xwin/xwin-lld-link sable_rapier/src/main/rust/container/xwin/xwin-clang-cl
 
+      - name: Clean Rust build
+        run: ./gradlew sable_rapier:cleanRust   
+
       - name: Run Gradle Task
         run: ./gradlew sable_rapier:buildImages sable_rapier:buildRustNatives
 
