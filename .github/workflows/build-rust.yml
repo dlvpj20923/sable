@@ -47,6 +47,13 @@ jobs:
       - name: Run Gradle Task
         run: ./gradlew sable_rapier:buildImages sable_rapier:buildRustNatives
 
+      - name: Upload native binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: sable-rapier-natives
+          path: sable_rapier/src/main/resources/natives/sable_rapier/sable_rapier_binaries.zip.l4z
+          if-no-files-found: error
+
       - name: Take ownership of the workspace
         run: sudo chown -R $USER:$USER .
 
