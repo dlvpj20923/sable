@@ -6,4 +6,5 @@ rustflags = ["-C", "codegen-units=2"]
 
 [target.x86_64-win7-windows-msvc]
 linker = "/io/container/xwin/xwin-lld-link"
+cc = "/io/container/xwin/xwin-clang-cl"
  
