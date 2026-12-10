@@ -50,6 +50,17 @@ jobs:
       - name: Build Docker images
         run: ./gradlew sable_rapier:buildImages
 
+      - name: Verify Win7 Rust target
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE/sable_rapier/src/main/rust:/io" \
+            -w /io/rapier \
+            sable-build-xwin \
+            rustc --print cfg --target x86_64-win7-windows-msvc | tee /tmp/win7-target-cfg.txt
+
+          grep -qx 'target_vendor="win7"' /tmp/win7-target-cfg.txt
+          rustc --version --verbose
+
       - name: Clean Rust build
         run: ./gradlew sable_rapier:cleanRust
 
