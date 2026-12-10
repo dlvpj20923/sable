@@ -34,6 +34,10 @@ def windows7(arch) {
     [triple: "${arch}-win7-windows-msvc", suffix: "", arch: arch, os: "windows", ext: "dll", lib: false]
 }
 
+def androidArm64() {
+    [triple: "aarch64-linux-android", suffix: "", arch: "aarch64", os: "android", ext: "so", lib: true]
+}
+
 def supportedTargets = [
         mac("x86_64"),
         mac("aarch64"),
@@ -41,6 +45,7 @@ def supportedTargets = [
         linux("aarch64"),
         windows7("x86_64"),
         windows("aarch64"),
+        androidArm64(),
 //        freebsd("x86_64"),
         // freebsd("aarch64"),
 ]
@@ -112,7 +117,9 @@ def compileRustTaskName = { target ->
 }
 
 def commandLineForTarget(target) {
-    if (target.triple == 'x86_64-win7-windows-msvc') {
+    if (target.triple == 'aarch64-linux-android') {
+        ['cargo', 'ndk', '-t', 'arm64-v8a', 'build', '--release'].flatten()
+    } else if (target.triple == 'x86_64-win7-windows-msvc') {
         [project.ext.xWinCargo, 'build', '--target', target.triple, '-Z', 'build-std=std,panic_abort'].flatten()
     } else if (target.triple.contains('msvc')) {
         [project.ext.xWinCargo, 'xwin', 'build', '--target', target.triple + target.suffix].flatten()
