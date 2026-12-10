@@ -67,6 +67,15 @@ public final class Rapier3D {
             arch = "x86_64";
         }
 
+        // Android reports Linux on many Java runtimes, but its Bionic libc is not
+        // compatible with the glibc Linux native binary.
+        if (isAndroidRuntime()) {
+            if (!arch.equals("aarch64")) {
+                throw new UnsupportedOperationException("Sable Android natives currently support ARM64 only; detected " + System.getProperty("os.arch"));
+            }
+            return LIB_NAME + "_" + arch + "_android.so";
+        }
+
         final OS os = Util.getPlatform();
         if (os == OS.WINDOWS) {
             return LIB_NAME + "_" + arch + "_windows.dll";
@@ -78,6 +87,18 @@ public final class Rapier3D {
             }
             return LIB_NAME + "_" + arch + "_linux.so";
         }
+    }
+
+    private static boolean isAndroidRuntime() {
+        if (System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT).contains("android")) {
+            return true;
+        }
+
+        // Works with Android-based launchers (including custom Java runtimes) where
+        // os.name and the VM vendor may still identify as Linux/OpenJDK.
+        return Files.exists(Paths.get("/system/bin/linker64"))
+                || Files.exists(Paths.get("/system/bin/linker"))
+                || Files.exists(Paths.get("/system/build.prop"));
     }
 
     private static void loadLibrary() {
