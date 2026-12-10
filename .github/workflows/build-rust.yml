@@ -56,6 +56,21 @@ jobs:
       - name: Build Rust natives
         run: ./gradlew sable_rapier:buildRustNatives
 
+      - name: Verify Win7 DLL imports
+        shell: bash
+        run: |
+          DLL="sable_rapier/src/main/rust/target/x86_64-win7-windows-msvc/release/sable_rapier.dll"
+          test -f "$DLL"
+          file "$DLL"
+          objdump -p "$DLL" | tee /tmp/sable-rapier-imports.txt
+
+          if grep -Eiq 'GetSystemTimePreciseAsFileTime|WaitOnAddress|WakeByAddressAll|WakeByAddressSingle|ProcessPrng|api-ms-win-core-synch-l1-2-0\.dll|bcryptprimitives\.dll' /tmp/sable-rapier-imports.txt; then
+            echo "ERROR: Win7-incompatible Windows API imports detected."
+            exit 1
+          fi
+
+          echo "Win7 API import check passed."
+
       - name: Upload native binaries
         uses: actions/upload-artifact@v4
         with:
