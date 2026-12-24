@@ -13,6 +13,26 @@
 </div>
 </h1>
 
+## Windows 7 compatibility / Совместимость с Windows 7
+
+### Русский
+
+Этот репозиторий содержит модифицированную версию Sable, запуск которой был проверен на Windows 7 вместе с Minecraft и Create Aeronautics.
+
+Совместимость не является официальной поддержкой Windows 7 со стороны разработчиков Sable. Результат может зависеть от версии Minecraft, загрузчика модов, Java, других модов и конфигурации компьютера. Проверка на одном компьютере не гарантирует работу на всех системах.
+
+Если вы используете Windows 7 и хотите попробовать эту сборку, внимательно следите за указанными для конкретного релиза версиями и инструкциями. Перед установкой сделайте резервную копию мира.
+
+### English
+
+This repository contains a modified version of Sable that has been tested to launch on Windows 7 with Minecraft and Create Aeronautics.
+
+This is not official Windows 7 support from the Sable developers. Compatibility may depend on the Minecraft version, mod loader, Java runtime, other mods, and PC configuration. A successful test on one computer does not guarantee that it will work on every system.
+
+If you are using Windows 7 and want to try this build, carefully follow the versions and instructions listed for the specific release. Back up your world before installing.
+
+---
+
 <p>Sable is an intrusive library mod for Minecraft that adds my take on interactive moving block structures, called "sub-levels". Sub-levels contain normal Minecraft chunks, entities, and block-entities, but exist at a separate dynamic position and orientation within Minecraft levels. My goal is to maximize compatibility, performance, and immersion of interacting with sub-levels, as simply as possible.</p>
 
 ### Compatibility Warning
@@ -43,7 +63,7 @@ Join sable zone for development discussion: https://discord.gg/pnkzu2dtVA
 - Ocelot for the fancy sub-level renderer and an incredible amount of optimization and API help
 - Cyvack for many Create compatibility fixes and features, assembly help, and general development
 - BeeIsYou for lift math, compatibility fixes, bug-fixes, and lots of general development
-- KyanBirb for assets, compatibility fixes, bug-fixes and lots of general development
+- KyanBirb for assets, compatibility fixes, bug-fixes and general development
 - Cake for bug-fixes and general development help
 - Rhyguy1 for morale
 
